@@ -1,0 +1,26 @@
+appId: com.ragnarpitla.breatheva-player
+productName: BreathEva Player
+directories:
+  buildResources: resources
+  output: dist
+files:
+  - out/**/*
+mac:
+  category: public.app-category.video
+  target:
+    - target: dmg
+      arch:
+        - arm64
+    - target: zip
+      arch:
+        - arm64
+  artifactName: "${productName}-${version}-mac-${arch}.${ext}"
+dmg:
+  artifactName: "${productName}-${version}-mac-${arch}.${ext}"
+  contents:
+    - x: 130
+      y: 220
+    - x: 410
+      y: 220
+      type: link
+      path: /Applications
