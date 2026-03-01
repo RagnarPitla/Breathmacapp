@@ -14,5 +14,6 @@ export const IPC = {
   BROWSE_FOLDER: 'browse-folder',
   SCAN_FOLDER: 'scan-folder',
   VOLUME_CHANGE: 'volume-change',
-  SET_ALWAYS_ON_TOP: 'set-always-on-top'
+  SET_ALWAYS_ON_TOP: 'set-always-on-top',
+  SCREEN_OFF: 'screen-off'
 } as const

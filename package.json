@@ -1,7 +1,7 @@
 {
-  "name": "youtube-display-controller",
-  "version": "1.0.7",
-  "description": "Two-window Electron app for YouTube video display on ultrawide monitors",
+  "name": "breath-yoga-app",
+  "version": "1.0.0",
+  "description": "BreathYogaApp - Two-window Electron app for yoga studio video display on ultrawide monitors",
   "main": "./out/main/index.js",
   "author": "Ragnar Pitla",
   "scripts": {

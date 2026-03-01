@@ -51,6 +51,11 @@ const displayAPI = {
     const handler = (_event: Electron.IpcRendererEvent, volume: number) => callback(volume)
     ipcRenderer.on(IPC.VOLUME_CHANGE, handler)
     return () => ipcRenderer.removeListener(IPC.VOLUME_CHANGE, handler)
+  },
+  onScreenOff: (callback: (off: boolean) => void) => {
+    const handler = (_event: Electron.IpcRendererEvent, off: boolean) => callback(off)
+    ipcRenderer.on(IPC.SCREEN_OFF, handler)
+    return () => ipcRenderer.removeListener(IPC.SCREEN_OFF, handler)
   }
 }
 

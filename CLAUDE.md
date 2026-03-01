@@ -1,4 +1,4 @@
-# BreathEva Player - Claude Memory File
+# BreathYogaApp - Claude Memory File
 
 ## What This App Is
 A two-window Electron desktop app for "Breathe - cinematic infrared yoga" studio. It controls video/image playback on an ultrawide display (2880x960) from a separate control window (850x850). Built with Electron + React + TypeScript + Tailwind CSS 4.0.
@@ -120,4 +120,4 @@ Content Security Policy in `src/renderer/display/index.html` must be updated whe
 - **CSP blocking resources**: Update CSP in `src/renderer/display/index.html`
 
 ## Current Version
-v1.0.4 (February 2026)
+v1.0.0 (March 2026) - BreathYogaApp V1 (forked from BreathEva Player v1.0.7)

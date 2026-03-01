@@ -1,5 +1,5 @@
-appId: com.ragnarpitla.breatheva-player
-productName: BreathEva Player
+appId: com.ragnarpitla.breathyogaapp
+productName: BreathYogaApp
 directories:
   buildResources: resources
   output: dist

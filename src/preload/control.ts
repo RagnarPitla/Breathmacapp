@@ -58,6 +58,9 @@ const controlAPI = {
   },
   pathToMediaUrl: (filePath: string): string => {
     return pathToFileURL(filePath).href.replace('file:', 'local-media:')
+  },
+  sendScreenOff: (off: boolean) => {
+    ipcRenderer.send(IPC.SCREEN_OFF, off)
   }
 }
 

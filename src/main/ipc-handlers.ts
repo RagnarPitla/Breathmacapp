@@ -123,6 +123,10 @@ export function registerIpcHandlers(
     }
   })
 
+  ipcMain.on(IPC.SCREEN_OFF, (_event, off: boolean) => {
+    sendToDisplay(IPC.SCREEN_OFF, off)
+  })
+
   // Folder browsing for local files
   ipcMain.handle(IPC.BROWSE_FOLDER, async (): Promise<string | null> => {
     if (controlWindow.isDestroyed()) return null

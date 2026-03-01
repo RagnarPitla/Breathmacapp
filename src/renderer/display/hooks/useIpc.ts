@@ -12,6 +12,7 @@ export function useDisplayIpc() {
   const [showLogo, setShowLogo] = useState(true)
   const [localFileUrl, setLocalFileUrl] = useState<string | null>(null)
   const [fitMode, setFitMode] = useState<VideoFitMode>('contain')
+  const [screenOff, setScreenOff] = useState(false)
 
   useEffect(() => {
     const unsubTransform = window.displayAPI.onTransformUpdate((t) => {
@@ -29,14 +30,18 @@ export function useDisplayIpc() {
     const unsubFitMode = window.displayAPI.onVideoFitMode((mode) => {
       setFitMode(mode as VideoFitMode)
     })
+    const unsubScreenOff = window.displayAPI.onScreenOff((off) => {
+      setScreenOff(off)
+    })
     return () => {
       unsubTransform()
       unsubLogo()
       unsubLocalFile()
       unsubLoadVideo()
       unsubFitMode()
+      unsubScreenOff()
     }
   }, [])
 
-  return { transform, showLogo, localFileUrl, fitMode }
+  return { transform, showLogo, localFileUrl, fitMode, screenOff }
 }

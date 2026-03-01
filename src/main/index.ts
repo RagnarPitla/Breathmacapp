@@ -106,7 +106,7 @@ async function createWindows(): Promise<void> {
   controlWindow = new BrowserWindow({
     width: 1120,
     height: 850,
-    title: 'BreathEva Player',
+    title: 'BreathYogaApp',
     webPreferences: {
       preload: join(__dirname, '../preload/control.js'),
       contextIsolation: true,
@@ -128,7 +128,8 @@ async function createWindows(): Promise<void> {
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: false,
-      webSecurity: false
+      webSecurity: false,
+      webviewTag: true
     }
   })
 
@@ -212,24 +213,23 @@ app.whenReady().then(async () => {
   })
 
   // Handle popups from webview (e.g. Google sign-in for YouTube)
+  // Allow auth popups to open as in-app windows so login cookies stay
+  // in the persist:youtube session. Users should click "Try another way"
+  // if passkey auth appears, and use password or phone verification instead.
   app.on('web-contents-created', (_event, contents) => {
     if (contents.getType() === 'webview') {
       contents.setWindowOpenHandler(({ url }) => {
-        if (
-          url.includes('accounts.google.com') ||
-          url.includes('accounts.youtube.com') ||
-          url.includes('myaccount.google.com') ||
-          url.includes('consent.google.com')
-        ) {
-          shell.openExternal(url)
-          return { action: 'deny' }
-        }
         return {
           action: 'allow',
           overrideBrowserWindowOptions: {
             width: 600,
             height: 700,
-            autoHideMenuBar: true
+            autoHideMenuBar: true,
+            webPreferences: {
+              partition: 'persist:youtube',
+              contextIsolation: true,
+              nodeIntegration: false
+            }
           }
         }
       })

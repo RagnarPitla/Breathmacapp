@@ -23,6 +23,7 @@ export default function App() {
   const [volume, setVolume] = useState(100)
   const [isMuted, setIsMuted] = useState(false)
   const [alwaysOnTop, setAlwaysOnTop] = useState(true)
+  const [screenOff, setScreenOff] = useState(false)
 
   // Set defaults on mount
   useEffect(() => {
@@ -40,6 +41,12 @@ export default function App() {
     const next = !alwaysOnTop
     setAlwaysOnTop(next)
     window.controlAPI.setAlwaysOnTop(next)
+  }
+
+  const handleToggleScreenOff = () => {
+    const next = !screenOff
+    setScreenOff(next)
+    window.controlAPI.sendScreenOff(next)
   }
 
   const handleFitMode = (mode: 'contain' | 'cover' | 'none') => {
@@ -96,7 +103,7 @@ export default function App() {
       <div className="px-4 flex flex-col gap-2">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-lg font-bold text-white">BreathEva Player</h1>
+            <h1 className="text-lg font-bold text-white">BreathYogaApp</h1>
             <p className="text-xs text-gray-500">
               Output: 2880 x 960 &middot;{' '}
               {isPlayerReady ? (
@@ -107,6 +114,18 @@ export default function App() {
             </p>
           </div>
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={handleToggleScreenOff}
+              className={`px-3 py-2 rounded-lg text-xs font-medium transition-colors ${
+                screenOff
+                  ? 'bg-red-600 text-white'
+                  : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
+              }`}
+              title={screenOff ? 'Turn display on' : 'Turn display off (black screen)'}
+            >
+              {screenOff ? 'SCREEN OFF' : 'SCREEN'}
+            </button>
             <button
               type="button"
               onClick={handleToggleLogo}

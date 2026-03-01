@@ -21,6 +21,7 @@ declare global {
       browseFolder: () => Promise<string | null>
       scanFolder: (folderPath: string) => Promise<LocalFileInfo[]>
       pathToMediaUrl: (filePath: string) => string
+      sendScreenOff: (off: boolean) => void
     }
   }
 }
